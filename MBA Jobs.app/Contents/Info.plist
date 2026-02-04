@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleName</key>
+    <string>MBA Jobs</string>
+    <key>CFBundleIdentifier</key>
+    <string>com.mba-internship-crawler.menubar</string>
+    <key>CFBundleExecutable</key>
+    <string>launch.sh</string>
+    <key>LSUIElement</key>
+    <true/>
+    <key>LSBackgroundOnly</key>
+    <false/>
+</dict>
+</plist>

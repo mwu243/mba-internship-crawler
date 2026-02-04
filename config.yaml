@@ -1,0 +1,140 @@
+database:
+  path: "./data/jobs.db"
+
+user_agent: "MBA-Internship-Crawler/1.0 (Educational Job Search Tool)"
+
+search_queries:
+  vc:
+    - "MBA venture capital internship"
+    - "MBA VC intern"
+    - "MBA venture capital summer associate"
+    - "venture capital fellowship MBA"
+  pm:
+    - "MBA product management internship"
+    - "MBA product manager intern"
+    - "MBA APM intern"
+    - "MBA product intern summer"
+
+crawlers:
+  gannon:
+    enabled: true
+    url: "https://johngannonblog.com/venture-capital-internships/"
+
+  indeed:
+    enabled: false  # CAPTCHA-blocked
+
+  glassdoor:
+    enabled: false  # CAPTCHA-blocked
+
+  wellfound:
+    enabled: false  # 403-blocked
+
+  internlist:
+    enabled: true
+    url: "https://www.intern-list.com/pm-intern-list"
+
+  direct_vc:
+    enabled: false  # Replaced by ATS crawlers
+
+  direct_pm:
+    enabled: false  # Replaced by ATS crawlers
+
+  google_jobs:
+    enabled: true
+
+  # --- ATS Board Crawlers (public JSON APIs, never block bots) ---
+
+  lever:
+    enabled: true
+    boards:
+      - company: "Spotify"
+        board: "spotify"
+      - company: "Index Ventures"
+        board: "indexventures"
+
+  greenhouse:
+    enabled: true
+    boards:
+      # VC Firms
+      - company: "General Catalyst"
+        board: "generalcatalyst"
+      # Tech Companies (PM roles)
+      - company: "Airbnb"
+        board: "airbnb"
+      - company: "Coinbase"
+        board: "coinbase"
+      - company: "Databricks"
+        board: "databricks"
+      - company: "Instacart"
+        board: "instacart"
+      - company: "Robinhood"
+        board: "robinhood"
+      - company: "Discord"
+        board: "discord"
+      - company: "Pinterest"
+        board: "pinterest"
+      - company: "Lyft"
+        board: "lyft"
+      - company: "Reddit"
+        board: "reddit"
+      - company: "Okta"
+        board: "okta"
+      - company: "Stripe"
+        board: "stripe"
+      - company: "Figma"
+        board: "figma"
+      - company: "Brex"
+        board: "brex"
+      - company: "Scale AI"
+        board: "scaleai"
+      - company: "Airtable"
+        board: "airtable"
+      - company: "Verkada"
+        board: "verkada"
+      - company: "Twilio"
+        board: "twilio"
+      - company: "Datadog"
+        board: "datadog"
+      - company: "MongoDB"
+        board: "mongodb"
+      - company: "Cloudflare"
+        board: "cloudflare"
+      - company: "Block"
+        board: "block"
+      - company: "Dropbox"
+        board: "dropbox"
+
+  ashby_boards:
+    enabled: true
+    boards:
+      - company: "Ramp"
+        board: "ramp"
+      - company: "Vanta"
+        board: "vanta"
+      - company: "Retool"
+        board: "retool"
+      - company: "Linear"
+        board: "linear"
+      - company: "Vercel"
+        board: "vercel"
+
+  workatastartup:
+    enabled: true
+
+  simplify:
+    enabled: true
+
+  builtin:
+    enabled: true
+    cities: ["", "nyc", "sf", "boston", "la", "seattle", "chicago", "austin", "colorado"]
+
+email:
+  enabled: true
+  smtp_host: "${SMTP_HOST:smtp.gmail.com}"
+  smtp_port: "${SMTP_PORT:465}"
+  smtp_user: "${SMTP_USER}"
+  smtp_pass: "${SMTP_PASS}"
+  from_addr: "${SMTP_USER}"
+  to_addrs:
+    - "${EMAIL_RECIPIENT}"  # Set via environment variable
+  subject_prefix: "[MBA Internship Alert]"
